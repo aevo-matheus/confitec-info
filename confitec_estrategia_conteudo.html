@@ -1,0 +1,354 @@
+
+<style>
+  body { font-family: var(--font-sans); }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; }
+  .card-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .card-desc { font-size: 13px; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 4px; margin-right: 6px; margin-bottom: 4px; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-teal { background: #E1F5EE; color: #0F6E56; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-coral { background: #FAECE7; color: #993C1D; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-gray { background: #F1EFE8; color: #444441; }
+  .pilar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pilar-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; }
+  .pilar-num { font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+  .pilar-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 6px; }
+  .pilar-pct { font-size: 12px; color: var(--color-text-secondary); }
+  .formats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .format-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+  .format-num { font-size: 24px; font-weight: 500; color: var(--color-text-primary); }
+  .format-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .week-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .week-table th { text-align: left; padding: 6px 10px; color: var(--color-text-secondary); font-weight: 500; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .week-table td { padding: 8px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; }
+  .week-table tr:last-child td { border-bottom: none; }
+  .highlight { background: var(--color-background-info); border-left: 2px solid var(--color-border-info); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 10px 14px; margin: 10px 0; }
+  .highlight p { margin: 0; font-size: 13px; color: var(--color-text-info); }
+  .tab-bar { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 0; }
+  .tab { padding: 8px 14px; font-size: 13px; font-weight: 500; color: var(--color-text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; background: none; border-top: none; border-left: none; border-right: none; }
+  .tab.active { color: var(--color-text-primary); border-bottom-color: var(--color-text-primary); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .timeline-row { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+  .timeline-date { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); min-width: 80px; padding-top: 10px; }
+  .timeline-card { flex: 1; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 14px; }
+  .timeline-card .type { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 3px; }
+  .timeline-card .title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+</style>
+
+<div style="padding: 1rem 0;">
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('objetivo')">Objetivo</button>
+    <button class="tab" onclick="showTab('pilares')">Pilares</button>
+    <button class="tab" onclick="showTab('formatos')">Formatos</button>
+    <button class="tab" onclick="showTab('calendario')">Calendário</button>
+    <button class="tab" onclick="showTab('persona')">Persona</button>
+  </div>
+
+  <!-- OBJETIVO -->
+  <div class="tab-content active" id="tab-objetivo">
+    <div class="section">
+      <div class="section-title">Diagnóstico da página</div>
+      <div class="card">
+        <p class="card-title">Confitec Pinhalzinho — ponto de partida</p>
+        <p class="card-desc">~1.852 seguidores · 297 posts publicados · Bio posicionada em PC Gamer + assistência técnica + envio nacional. A loja já tem identidade gamer, mas precisa ativar esse público e converter seguidores em clientes.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Objetivo dos 30 dias</div>
+      <div class="card" style="border-left: 2px solid #7F77DD;">
+        <p class="card-title">Vender através da autoridade gamer</p>
+        <p class="card-desc">Não vender direto no primeiro contato. O caminho é: <strong>entregar valor → construir autoridade → gerar desejo → converter.</strong> O diferencial do dono (linha gamer) vira o principal ativo de conteúdo.</p>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Funil em 4 semanas</p>
+        <p class="card-desc" style="margin-bottom: 8px;">Cada semana tem um foco que avança o público pelo funil:</p>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px;">
+          <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 10px; text-align: center;">
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Semana 1</div>
+            <div style="font-size: 13px; font-weight: 500;">Atrair</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">Conteúdo de valor gamer</div>
+          </div>
+          <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 10px; text-align: center;">
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Semana 2</div>
+            <div style="font-size: 13px; font-weight: 500;">Engajar</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">Autoridade + interação</div>
+          </div>
+          <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 10px; text-align: center;">
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Semana 3</div>
+            <div style="font-size: 13px; font-weight: 500;">Gerar desejo</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">Produto + prova social</div>
+          </div>
+          <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 10px; text-align: center;">
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Semana 4+</div>
+            <div style="font-size: 13px; font-weight: 500;">Converter</div>
+            <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">Oferta + urgência</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PILARES -->
+  <div class="tab-content" id="tab-pilares">
+    <div class="section">
+      <div class="section-title">5 pilares de conteúdo</div>
+
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <div style="background: #EEEDFE; border-radius: 8px; padding: 8px 12px; min-width: 40px; text-align: center;">
+            <div style="font-size: 18px; font-weight: 500; color: #3C3489;">1</div>
+          </div>
+          <div>
+            <p class="card-title">Educação Gamer <span class="badge badge-purple">40% do conteúdo</span></p>
+            <p class="card-desc">Dicas, comparativos, guias de setup, "qual PC para qual jogo". Conecta com o público gamer e posiciona a Confitec como especialista — não só como loja. É o conteúdo que vai viralizar e atrair novos seguidores.</p>
+            <div style="margin-top: 8px;">
+              <span class="badge badge-gray">Guia de setup</span>
+              <span class="badge badge-gray">Comparativo de peças</span>
+              <span class="badge badge-gray">Dicas de FPS</span>
+              <span class="badge badge-gray">Melhores periféricos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <div style="background: #E1F5EE; border-radius: 8px; padding: 8px 12px; min-width: 40px; text-align: center;">
+            <div style="font-size: 18px; font-weight: 500; color: #0F6E56;">2</div>
+          </div>
+          <div>
+            <p class="card-title">Produto em ação <span class="badge badge-teal">25% do conteúdo</span></p>
+            <p class="card-desc">Mostrar os PCs montados, unboxings, montagem ao vivo. O produto não é apresentado como "item à venda", mas como o objeto de desejo do gamer. Reels curtos com o PC ligado, RGB aceso e game rodando têm alto engajamento.</p>
+            <div style="margin-top: 8px;">
+              <span class="badge badge-gray">Unboxing</span>
+              <span class="badge badge-gray">PC montado ligando</span>
+              <span class="badge badge-gray">Tempo de montagem</span>
+              <span class="badge badge-gray">Antes e depois</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <div style="background: #FAEEDA; border-radius: 8px; padding: 8px 12px; min-width: 40px; text-align: center;">
+            <div style="font-size: 18px; font-weight: 500; color: #633806;">3</div>
+          </div>
+          <div>
+            <p class="card-title">Prova social <span class="badge badge-amber">15% do conteúdo</span></p>
+            <p class="card-desc">Depoimentos de clientes, entregas concluídas, avaliações. O público gamer é cético com lojas que não conhecem — provar que outras pessoas compraram e ficaram satisfeitas é essencial para converter.</p>
+            <div style="margin-top: 8px;">
+              <span class="badge badge-gray">Cliente satisfeito</span>
+              <span class="badge badge-gray">PC entregue</span>
+              <span class="badge badge-gray">Print de avaliação</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <div style="background: #FAECE7; border-radius: 8px; padding: 8px 12px; min-width: 40px; text-align: center;">
+            <div style="font-size: 18px; font-weight: 500; color: #993C1D;">4</div>
+          </div>
+          <div>
+            <p class="card-title">Bastidores da loja <span class="badge badge-coral">10% do conteúdo</span></p>
+            <p class="card-desc">Humanizar a marca. Mostrar o dono ou técnico trabalhando, a loja por dentro, o processo de montagem com áudio real. Pessoas compram de quem confiam — e confiam em quem conhecem.</p>
+            <div style="margin-top: 8px;">
+              <span class="badge badge-gray">Loja por dentro</span>
+              <span class="badge badge-gray">Técnico trabalhando</span>
+              <span class="badge badge-gray">Processo de montagem</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <div style="background: #E6F1FB; border-radius: 8px; padding: 8px 12px; min-width: 40px; text-align: center;">
+            <div style="font-size: 18px; font-weight: 500; color: #0C447C;">5</div>
+          </div>
+          <div>
+            <p class="card-title">Oferta direta <span class="badge badge-blue">10% do conteúdo</span></p>
+            <p class="card-desc">Posts de venda clara, com preço, configuração e CTA para o WhatsApp. Aparece só após as semanas 1 e 2 construírem autoridade. A oferta chega quando o público já confia na loja.</p>
+            <div style="margin-top: 8px;">
+              <span class="badge badge-gray">Config + preço</span>
+              <span class="badge badge-gray">Promoção relâmpago</span>
+              <span class="badge badge-gray">CTA WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMATOS -->
+  <div class="tab-content" id="tab-formatos">
+    <div class="section">
+      <div class="section-title">Distribuição de formatos (30 dias)</div>
+      <div class="formats-grid" style="margin-bottom: 16px;">
+        <div class="format-card">
+          <div class="format-num">9</div>
+          <div class="format-label">Posts estáticos</div>
+        </div>
+        <div class="format-card">
+          <div class="format-num">3</div>
+          <div class="format-label">Carrosséis</div>
+        </div>
+        <div class="format-card">
+          <div class="format-num">4</div>
+          <div class="format-label">Reels</div>
+        </div>
+        <div class="format-card">
+          <div class="format-num">12+</div>
+          <div class="format-label">Stories (3/sem)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Posts estáticos (9) — O que postar</p>
+        <p class="card-desc">Produtos em destaque com visual gamer forte (fundo escuro, RGB), comparativos de configuração ("PC de R$ 3k vs R$ 5k"), frases motivacionais do universo gamer para salvar e compartilhar, lançamentos de peças, dicas rápidas.</p>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Carrosséis (3) — Conteúdo de profundidade</p>
+        <p class="card-desc">Ideal para educação: "5 erros ao montar seu PC gamer", "Como escolher a GPU certa para o seu jogo", "Guia completo: monte seu setup do zero". Gera salvamentos e retenção de perfil.</p>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Reels (4) — Alcance e viralização</p>
+        <p class="card-desc">Formato de maior alcance orgânico. Foco em: PC sendo ligado pela primeira vez (com RGB e som), montagem rápida em timelapse, reação do cliente ao ver o PC pronto, "Quanto custa montar um PC gamer em 2025". Áudio em alta nos dois primeiros.</p>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Stories (3 por semana) — Relacionamento diário</p>
+        <p class="card-desc">Enquetes ("Qual GPU você prefere?"), caixinha de perguntas, mostrar peças que chegaram, produto do dia com link para WhatsApp, bastidores rápidos de 15 segundos. Stories mantêm a conta ativa no algoritmo entre os posts principais.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div class="tab-content" id="tab-calendario">
+    <div class="section">
+      <div class="section-title">Planejamento semanal (14 abr – 14 mai)</div>
+
+      <div class="card" style="border-left: 2px solid #7F77DD; margin-bottom: 16px;">
+        <p class="card-title">Semana 1 (14–20 abr) — Atrair o gamer</p>
+        <p class="card-desc">Tom: educativo e inspirador. Sem venda forçada. Mostrar que a Confitec entende o universo gamer.</p>
+      </div>
+      <div class="timeline-row"><div class="timeline-date">Seg 14/04</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">"Bem-vindo ao nosso canal gamer" — apresentação da linha com visual impactante</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Qua 16/04</div><div class="timeline-card"><div class="type">CARROSSEL</div><p class="title">"5 erros que todo gamer comete ao montar o PC"</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Sex 18/04</div><div class="timeline-card"><div class="type">REEL</div><p class="title">PC gamer sendo ligado pela 1ª vez — RGB + som ambiente + game abrindo</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Stories</div><div class="timeline-card"><div class="type">3 STORIES</div><p class="title">Seg: enquete de GPU · Qua: bastidor da loja · Sex: caixinha "qual PC você quer?"</p></div></div>
+
+      <div class="card" style="border-left: 2px solid #1D9E75; margin-bottom: 16px; margin-top: 16px;">
+        <p class="card-title">Semana 2 (21–27 abr) — Construir autoridade</p>
+        <p class="card-desc">Tom: especialista. Mostrar que a equipe sabe mais que qualquer loja grande.</p>
+      </div>
+      <div class="timeline-row"><div class="timeline-date">Seg 21/04</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">Comparativo visual: "PC Gamer R$ 3k vs R$ 5k — o que muda de verdade"</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Qua 23/04</div><div class="timeline-card"><div class="type">REEL</div><p class="title">Bastidores: técnico montando PC em timelapse (30s) com áudio em alta</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Sex 25/04</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">Dica rápida: "Esses 3 componentes fazem mais diferença que a GPU"</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Stories</div><div class="timeline-card"><div class="type">3 STORIES</div><p class="title">Seg: peça chegando na loja · Qua: poll "você tem SSD ou HD?" · Sex: produto do dia</p></div></div>
+
+      <div class="card" style="border-left: 2px solid #BA7517; margin-bottom: 16px; margin-top: 16px;">
+        <p class="card-title">Semana 3 (28 abr – 4 mai) — Gerar desejo</p>
+        <p class="card-desc">Tom: aspiracional. Mostrar o produto como objeto de desejo + prova social.</p>
+      </div>
+      <div class="timeline-row"><div class="timeline-date">Seg 28/04</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">Setup completo montado — foto de produto com iluminação gamer + especificações</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Ter 29/04</div><div class="timeline-card"><div class="type">CARROSSEL</div><p class="title">"Como escolher o PC gamer certo para o seu jogo favorito"</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Qui 01/05</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">Depoimento de cliente com o PC entregue (foto real)</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Sáb 03/05</div><div class="timeline-card"><div class="type">REEL</div><p class="title">Reação do cliente ao ver o PC pronto — momento emocional, humaniza a marca</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Stories</div><div class="timeline-card"><div class="type">3 STORIES</div><p class="title">Seg: "qual setup você sonha?" · Qua: unboxing rápido · Sex: link WhatsApp com oferta</p></div></div>
+
+      <div class="card" style="border-left: 2px solid #D85A30; margin-bottom: 16px; margin-top: 16px;">
+        <p class="card-title">Semana 4 (5–11 mai) — Converter</p>
+        <p class="card-desc">Tom: oferta + urgência. O público já confia. Hora de apresentar o produto e preço.</p>
+      </div>
+      <div class="timeline-row"><div class="timeline-date">Seg 05/05</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">Oferta da semana — configuração gamer com preço e CTA WhatsApp</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Qua 07/05</div><div class="timeline-card"><div class="type">POST ESTÁTICO</div><p class="title">"Monte seu PC agora — envio para todo o Brasil" com 3 configurações e preços</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Sex 09/05</div><div class="timeline-card"><div class="type">CARROSSEL</div><p class="title">"Passo a passo: como fazer seu pedido na Confitec" — quebrar objeção da distância</p></div></div>
+      <div class="timeline-row"><div class="timeline-date">Stories</div><div class="timeline-card"><div class="type">3 STORIES</div><p class="title">Seg: oferta + swipe up WhatsApp · Qua: contador de unidades · Sex: último dia da oferta</p></div></div>
+
+      <div class="card" style="margin-top: 16px;">
+        <p class="card-title">Encerramento (12–14 mai)</p>
+        <p class="card-desc">2 posts finais: resultado dos 30 dias (bastidor + agradecimento) + 1 post de oferta especial para quem acompanhou o mês.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONA -->
+  <div class="tab-content" id="tab-persona">
+    <div class="section">
+      <div class="section-title">Público-alvo principal</div>
+      <div class="persona-grid">
+        <div class="card">
+          <p class="card-title">Pedro, 17 anos</p>
+          <p class="card-desc">Quer o primeiro PC gamer. Joga no celular ou num PC ruim. Está pesquisando há meses e tem medo de comprar e se arrepender. Conteúdo que mais converte para ele: comparativos e guias de como escolher.</p>
+          <div style="margin-top: 8px;"><span class="badge badge-purple">Atrair</span><span class="badge badge-gray">Educação</span></div>
+        </div>
+        <div class="card">
+          <p class="card-title">Lucas, 24 anos</p>
+          <p class="card-desc">Já tem PC mas quer fazer upgrade. Entende de hardware, pesquisa benchmarks. Valoriza especialização. Conteúdo que converte: dicas técnicas, comparativos de peça, bastidores da montagem.</p>
+          <div style="margin-top: 8px;"><span class="badge badge-teal">Engajar</span><span class="badge badge-gray">Técnico</span></div>
+        </div>
+        <div class="card">
+          <p class="card-title">Renata, 31 anos</p>
+          <p class="card-desc">Quer comprar PC gamer para o filho ou namorado. Não entende muito, mas quer qualidade e confiança. Prova social e processo de compra claro são os gatilhos que mais convertem para ela.</p>
+          <div style="margin-top: 8px;"><span class="badge badge-amber">Converter</span><span class="badge badge-gray">Prova social</span></div>
+        </div>
+        <div class="card">
+          <p class="card-title">Fora do estado</p>
+          <p class="card-desc">Público que mora longe de Pinhalzinho mas viu o conteúdo. Precisa confiar no processo de envio. Conteúdo estratégico: "enviamos para todo o Brasil" + depoimentos de envio + passo a passo do pedido.</p>
+          <div style="margin-top: 8px;"><span class="badge badge-coral">Quebrar objeção</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Tom de voz</div>
+      <div class="card">
+        <p class="card-desc">Linguagem gamer sem forçar — natural, direto, técnico quando preciso. Sem formalidade. Pode usar gírias do universo gamer (GG, setup dos sonhos, no cap, lag, etc.) com moderação. O dono fala como especialista, não como vendedor. A Confitec não é uma loja qualquer — é de quem entende.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Métricas de sucesso (30 dias)</div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+        <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Meta de seguidores</div>
+          <div style="font-size: 20px; font-weight: 500;">+300</div>
+          <div style="font-size: 11px; color: var(--color-text-secondary);">de 1.852 para ~2.150</div>
+        </div>
+        <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Engajamento mínimo</div>
+          <div style="font-size: 20px; font-weight: 500;">3–5%</div>
+          <div style="font-size: 11px; color: var(--color-text-secondary);">por post publicado</div>
+        </div>
+        <div style="background: var(--color-background-secondary); border-radius: 8px; padding: 12px;">
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px;">Leads WhatsApp</div>
+          <div style="font-size: 20px; font-weight: 500;">10–20</div>
+          <div style="font-size: 11px; color: var(--color-text-secondary);">via stories e bio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
